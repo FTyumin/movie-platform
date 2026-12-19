@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Notifications\CustomVerifyEmail;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -47,6 +48,17 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Public URL of the profile picture, falling back to the placeholder.
+     * Not in $appends: controllers opt in with ->append('avatar_url').
+     */
+    protected function avatarUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->image
+            ? asset('storage/'.$this->image)
+            : asset('images/person-placeholder.png'));
     }
 
     public function reviews() {

@@ -2,6 +2,7 @@
 
 @source "../**/*.blade.php";
 @source "../**/*.js";
+@source "../js/**/*.{ts,tsx}";
 @source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
 @source "../../storage/framework/views/*.php";
 
